@@ -1,39 +1,42 @@
 # Pixart
 
-Pixart is a browser-based pixel art editor built with React, TypeScript, and Vite. Draw on a 16 × 16 canvas, choose from the PICO-8 palette or a custom color, and export your artwork as a PNG.
+A browser-based pixel art editor.
 
-Try it online: [pixart-editor.netlify.app](https://pixart-editor.netlify.app/)
+**Live demo:** https://pixart-editor.netlify.app
+
+## Overview
+
+Draw on a 16 × 16 canvas, pick colors from the PICO-8 palette or a custom color, and export your artwork as a PNG.
 
 ## Features
 
-- Draw with the pen, fill connected areas with the bucket, or erase pixels.
-- Choose from 16 PICO-8 colors or use the custom color picker.
+- Pen, bucket fill and eraser tools.
+- 16 PICO-8 colors plus a custom color picker.
 - Undo recent edits and clear the canvas.
 - Export the canvas as a PNG image.
-- Load the editor as a separate JavaScript chunk.
+- The editor is lazy-loaded as a separate JavaScript chunk.
+
+## Tech stack
+
+- React 19, TypeScript, Vite
+- Tailwind CSS 4 and Lucide icons
+- ESLint
 
 ## Getting started
 
-Install dependencies:
+Requires Node.js and npm.
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser.
-
-## Scripts
+Open the local URL printed by Vite. No environment variables are needed.
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
-| `npm run build` | Type-check the application and create a production build. |
+| `npm run build` | Type-check and create a production build. |
 | `npm run preview` | Serve the production build locally. |
 | `npm run lint` | Run ESLint. |
 
@@ -43,14 +46,17 @@ Open the local URL printed by Vite in your browser.
 src/
   App.tsx                         # App shell and lazy-loaded editor
   components/
-    pixel-canvas.tsx              # Composes the pixel editor
+    pixel-canvas.tsx              # Composes the editor
     pixel-canvas/
       color-palette.tsx           # Palette and custom color picker
-      editor-toolbar.tsx          # Editing actions and tool selection
+      editor-toolbar.tsx          # Tools and actions
       pixel-grid.tsx              # Interactive 16 × 16 grid
       use-pixel-editor.ts         # Editor state and actions
-      pixel-operations.ts         # Pixel manipulation functions
+      pixel-operations.ts         # Pixel manipulation helpers
       export-png.ts               # PNG generation
-      constants.ts                # Grid and palette settings
-      types.ts                    # Shared editor types
+      constants.ts, types.ts
 ```
+
+## Deployment
+
+Deployed on Netlify as a static Vite site (build command `npm run build`, publish directory `dist`).
